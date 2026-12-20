@@ -197,7 +197,7 @@ export const projects = [
       'Dockerized FastAPI server (port 7860) with uv and GitHub Actions CI',
     ],
     github: 'https://github.com/abhignareddie/task-scheduler-openenv',
-    demo: '',
+    demo: 'https://huggingface.co/spaces/Abhiirdy/task-scheduler-openenv',
   },
   {
     id: 'ai-voice-detection',
