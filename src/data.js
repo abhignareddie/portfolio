@@ -1,4 +1,6 @@
 // ✏️ EDIT HERE: add project github/demo URLs and drop resume.pdf into /public/resume.pdf.
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+
 export const profile = {
   brand: 'Cheerla Abhigna Reddy',
   name: 'Cheerla Abhigna Reddy',
@@ -12,8 +14,8 @@ export const profile = {
   heroRightTitle: 'Great software should feel effortless.',
   heroRightSub: 'From cloud backends to AI apps, I build products that scale and connect.',
   location: 'Hyderabad, India',
-  photo: '/Cinematic%20portrait%20with%20magenta%20and%20red%20rim%20light.png',
-  resumeUrl: '/resume.pdf', // Place your resume PDF at portfolio/public/resume.pdf
+  photo: asset('Cinematic%20portrait%20with%20magenta%20and%20red%20rim%20light.png'),
+  resumeUrl: asset('resume.pdf'),
   email: 'abhireddy2709@gmail.com',
   github: 'https://github.com/abhignareddie',
   linkedin: 'https://www.linkedin.com/in/abhiireddie/',
@@ -129,7 +131,7 @@ export const projects = [
     category: 'CLOUD & SERVERLESS AI',
     year: '2025',
     title: 'Cloud AI File Analyzer',
-    image: '/images/project-cloud-ai.jpg',
+    image: asset('images/project-cloud-ai.jpg'),
     stack: ['AWS Lambda', 'API Gateway', 'Bedrock', 'RDS', 'Cognito', 'HTML', 'CSS', 'JavaScript'],
     short:
       'Built a serverless AI-powered document analysis application with Cognito authentication and Amazon Bedrock summarization.',
@@ -148,7 +150,7 @@ export const projects = [
     category: 'AI & COMPUTER VISION',
     year: '2025',
     title: 'AI-DRIVE – Diabetic Eye Disease Detection',
-    image: '/images/project-ai-drive.jpg',
+    image: asset('images/project-ai-drive.jpg'),
     stack: ['Python', 'TensorFlow', 'Gradio', 'Grad-CAM', 'SQLite', 'Gemini'],
     short:
       'Developed an AI-based eye disease detection application with visual Grad-CAM explainability and Gemini insights.',
@@ -166,7 +168,7 @@ export const projects = [
     category: 'RAG & AGENT WORKFLOWS',
     year: '2025',
     title: 'AI Sales Copilot',
-    image: '/images/project-sales-copilot.jpg',
+    image: asset('images/project-sales-copilot.jpg'),
     stack: ['React', 'TypeScript', 'FastAPI', 'ChromaDB', 'Redis', 'Gemini', 'LangGraph'],
     short:
       'Developed an AI-powered sales assistant with RAG-based knowledge retrieval and multi-step conversational workflows.',
