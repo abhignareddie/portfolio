@@ -21,7 +21,7 @@ import {
 import { FolioBtn, TagPill } from './ui'
 import { CloudArt, FullStackArt, AiArt } from './IdentityArt'
 
-const trustIcons = { Cloud, GraduationCap, Trophy, Sparkles }
+const trustIcons = { Cloud, GraduationCap, Trophy, Award, Sparkles }
 const identityIcons = { Cloud, Layers, BrainCircuit }
 const identityArt = { cloud: CloudArt, fullstack: FullStackArt, ai: AiArt }
 

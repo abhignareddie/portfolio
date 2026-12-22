@@ -25,7 +25,7 @@ export const profile = {
     "I'm Cheerla Abhigna Reddy, a Full-Stack Developer focused on Java, Spring Boot, React.js, Python, and AWS.",
   aboutCtaText: "Let's Build Something\nMeaningful Together",
   aboutBody:
-    'I am a B.Tech Information Technology undergraduate at Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology (2023–2027, CGPA 8.56). Previously an AWS Support Engineer Intern at Amazon in Bengaluru, I worked hands-on with serverless AI workflows, Amazon Bedrock, and cloud infrastructure.',
+    'Previously an AWS Support Engineer Intern at Amazon in Bengaluru, I worked hands-on with serverless AI workflows, Amazon Bedrock, and cloud infrastructure to build reliable, scalable products.',
 }
 
 export const pillars = [
@@ -37,9 +37,9 @@ export const pillars = [
 
 export const trustItems = [
   { label: 'Amazon AWS', icon: 'Cloud' },
-  { label: 'VNR VJIET', icon: 'GraduationCap' },
   { label: 'Webathon 2.0', icon: 'Trophy' },
-  { label: 'CGPA 8.56', icon: 'Sparkles' },
+  { label: 'HackerRank', icon: 'Award' },
+  { label: 'Cisco', icon: 'Sparkles' },
 ]
 
 export const showcaseCards = [
