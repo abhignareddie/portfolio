@@ -257,4 +257,4 @@ export const certs = [
   { t: 'SQL Certification', o: 'OneRoadMap', i: 'Award' },
 ]
 
-export const nav = ['Home', 'About', 'Projects', 'Workflow', 'Contact']
+export const nav = ['Home', 'About', 'Experience', 'Projects', 'Contact']

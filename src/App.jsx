@@ -49,7 +49,7 @@ export default function App() {
                   Navigation
                 </p>
                 <ul className="mt-4 space-y-2.5 text-xs text-white/75">
-                  {['Home', 'About', 'Projects', 'Workflow'].map((item) => (
+                  {['Home', 'About', 'Experience', 'Projects'].map((item) => (
                     <li key={item}>
                       <a href={`#${item.toLowerCase()}`} className="transition hover:text-white">
                         {item}

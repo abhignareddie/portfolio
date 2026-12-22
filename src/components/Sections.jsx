@@ -6,9 +6,6 @@ import {
   Sparkles,
   Award,
   Layers,
-  Code2,
-  Cpu,
-  ShieldCheck,
   BrainCircuit,
   Download,
 } from 'lucide-react'
@@ -16,7 +13,6 @@ import {
   profile,
   trustItems,
   showcaseCards,
-  workflow,
   experience,
   skills,
   education,
@@ -26,7 +22,6 @@ import { FolioBtn, TagPill } from './ui'
 import { CloudArt, FullStackArt, AiArt } from './IdentityArt'
 
 const trustIcons = { Cloud, GraduationCap, Trophy, Sparkles }
-const stepIcons = [Layers, Code2, Cpu, ShieldCheck]
 const identityIcons = { Cloud, Layers, BrainCircuit }
 const identityArt = { cloud: CloudArt, fullstack: FullStackArt, ai: AiArt }
 
@@ -120,8 +115,45 @@ export function AboutShowcase() {
           </div>
         </motion.div>
 
+        {/* Prominent Education Highlight Banner */}
+        {education.map((edu) => (
+          <motion.div
+            key={edu.school}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55 }}
+            className="folio-glass mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl px-6 py-5 shadow-glass sm:flex-row sm:items-center md:px-8"
+          >
+            <div className="flex items-start gap-3.5 sm:items-center">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ember/40 bg-ember/15 text-[#ff6a2b]">
+                <GraduationCap size={20} strokeWidth={2} />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff6a2b]">
+                  Education
+                </p>
+                <h3 className="mt-0.5 font-display text-sm font-bold text-white sm:text-base">
+                  {edu.school}
+                </h3>
+                <p className="mt-0.5 text-xs text-white/80 sm:text-[13px]">
+                  {edu.degree}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+              <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/85">
+                {edu.period}
+              </span>
+              <span className="rounded-full border border-ember/40 bg-ember/15 px-3 py-1 text-xs font-bold text-[#ff8a4c]">
+                {edu.note}
+              </span>
+            </div>
+          </motion.div>
+        ))}
+
         {/* 3 Equal-Height Professional Identity Cards */}
-        <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
+        <div className="mt-7 grid items-stretch gap-5 md:grid-cols-3">
           {showcaseCards.map((card, idx) => {
             const Icon = identityIcons[card.icon] || Cloud
             const Art = identityArt[card.art] || CloudArt
@@ -172,88 +204,12 @@ export function AboutShowcase() {
 }
 
 /**
- * Section 4: Workflow Plan + Staggered Floating Pills + 3-Column Glass Cards
- * Matches step_8_shot_4.png, step_23_shot_2.png, and step_23_shot_3.png!
+ * Section 4: Experience, Skills & Education 3-Column Glass Cards
  */
 export function WorkflowSection() {
   return (
-    <div id="workflow">
-      {/* 4A. WORKFLOW PLAN Editorial Band (matches step_8_shot_4.png) */}
-      <section className="relative flex min-h-[78vh] items-end px-7 pb-16 pt-24 md:px-14 md:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.65 }}
-          className="mx-auto grid w-full max-w-[1320px] items-end gap-10 lg:grid-cols-[1.25fr_0.75fr]"
-        >
-          <div>
-            <span className="folio-pill-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-ember" />
-              WORKFLOW PLAN
-            </span>
-            <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.5)] sm:text-5xl md:text-[3.6rem]">
-              A focused <span className="font-serif text-[1.14em] font-normal italic">engineering</span>
-              <br />
-              workflow from idea
-              <br />
-              to live deployment.
-            </h2>
-          </div>
-
-          <p className="max-w-md text-sm leading-relaxed text-white/85 drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)] lg:pb-2">
-            {workflow.description}
-          </p>
-        </motion.div>
-      </section>
-
-      {/* 4B. Staggered Diagonal Workflow Pills over portrait (matches step_23_shot_2.png) */}
-      <section className="relative flex min-h-[72vh] flex-col justify-between px-7 py-16 md:px-14 md:py-20">
-        <div className="mx-auto flex w-full max-w-[1260px] flex-col gap-5 pt-4">
-          {workflow.steps.map((step, idx) => {
-            const Icon = stepIcons[idx] || Layers
-            const offsets = [
-              'md:ml-[8%]',
-              'md:ml-[28%]',
-              'md:ml-[46%]',
-              'md:ml-[64%]',
-            ]
-            return (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, x: -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className={`folio-pill-glass inline-flex w-fit items-center gap-3.5 rounded-full py-2.5 pl-4 pr-3 ${offsets[idx]}`}
-              >
-                <Icon size={16} className="text-white/90" />
-                <span className="font-display text-sm font-semibold text-white whitespace-nowrap">
-                  {step.title}
-                </span>
-                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/75">
-                  Step {step.num}
-                </span>
-              </motion.div>
-            )
-          })}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mx-auto mt-14 flex w-full max-w-[1260px] items-start gap-3"
-        >
-          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-ember" />
-          <p className="max-w-md text-sm leading-relaxed text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
-            A structured engineering process turning complex cloud, backend, and AI problems into reliable, responsive software products.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* 4C. 3-Column Glass Cards over portrait (matches step_23_shot_3.png) */}
-      <section className="relative flex min-h-screen flex-col justify-center px-7 py-16 md:px-14 md:py-16">
+    <div id="experience">
+      <section className="relative flex flex-col justify-center px-7 py-20 md:px-14 md:py-24">
         <div className="mx-auto w-full max-w-[1320px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
