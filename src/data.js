@@ -217,6 +217,24 @@ export const projects = [
     github: 'https://github.com/abhignareddie/ai-voice-detection',
     demo: '',
   },
+  {
+    id: 'healthcare-dashboard',
+    category: 'FULL-STACK & DATA VIZ',
+    year: '2026',
+    title: 'Healthcare Patient Dashboard',
+    art: 'healthcare-dashboard',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Chart.js', 'Axios', 'GitHub Pages'],
+    short:
+      'Responsive clinical dashboard displaying live patient vitals, blood pressure trends, diagnostic history, and lab results.',
+    long: 'A responsive React + Vite healthcare dashboard consuming live REST API data to visualize patient profiles, blood pressure trend charts with Chart.js, respiratory/heart-rate/temperature vitals, diagnostic lists, and downloadable lab results. Deployed automatically via GitHub Actions to GitHub Pages.',
+    highlights: [
+      'Interactive systolic & diastolic blood pressure line chart built with Chart.js',
+      'Live patient vitals, diagnostic history table, and lab results panel',
+      'Automated CI/CD deployment to GitHub Pages via GitHub Actions',
+    ],
+    github: 'https://github.com/abhignareddie/healthcare-dashboard',
+    demo: 'https://abhignareddie.github.io/healthcare-dashboard/',
+  },
 ]
 
 export const education = [

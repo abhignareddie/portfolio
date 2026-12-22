@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Github, ExternalLink, X, CheckCircle2, Lock } from 'lucide-react'
 import { projects } from '../data'
 import { FolioBtn, TagPill } from './ui'
-import { TaskSchedulerArt, VoiceDetectionArt } from './ProjectArt'
+import { TaskSchedulerArt, VoiceDetectionArt, HealthcareDashboardArt } from './ProjectArt'
 
 const vectorArt = {
   'task-scheduler': TaskSchedulerArt,
   'voice-detection': VoiceDetectionArt,
+  'healthcare-dashboard': HealthcareDashboardArt,
 }
 
 const filters = [
@@ -15,6 +16,7 @@ const filters = [
   { id: 'Cloud & AI', label: 'Cloud & AI' },
   { id: 'AI & ML', label: 'AI & ML' },
   { id: 'Systems', label: 'Systems & RL' },
+  { id: 'Web Apps', label: 'Web Apps' },
 ]
 
 const categoryToFilter = {
@@ -23,6 +25,7 @@ const categoryToFilter = {
   'RAG & AGENT WORKFLOWS': 'Cloud & AI',
   'RL & AGENTIC SYSTEMS': 'Systems',
   'AUDIO & DEEP LEARNING': 'AI & ML',
+  'FULL-STACK & DATA VIZ': 'Web Apps',
 }
 
 const topBadgeText = {
@@ -31,6 +34,7 @@ const topBadgeText = {
   'ai-sales-copilot': 'RAG & Agents',
   'task-scheduler-openenv': 'OpenEnv · RL',
   'ai-voice-detection': 'Audio ML',
+  'healthcare-dashboard': 'React · Charts',
 }
 
 function ProjectVisual({ p, className = '' }) {
@@ -212,6 +216,34 @@ export default function Projects() {
                     <p className="mt-2.5 text-sm leading-relaxed text-white/65">
                       {p.short}
                     </p>
+                    {(p.github || p.demo) && (
+                      <div className="mt-5 flex flex-wrap gap-2.5">
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/85 transition hover:border-ember/60 hover:text-white"
+                          >
+                            <Github size={13} />
+                            GitHub
+                          </a>
+                        )}
+                        {p.demo && (
+                          <a
+                            href={p.demo}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff4d1a] to-[#ff6b2b] px-3.5 py-1.5 text-xs font-semibold text-white shadow-ember transition hover:brightness-110"
+                          >
+                            <ExternalLink size={13} />
+                            Live demo
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </motion.article>
               )

@@ -180,3 +180,74 @@ export function VoiceDetectionArt() {
     </svg>
   )
 }
+
+export function HealthcareDashboardArt() {
+  return (
+    <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+      <ProjectBackdrop id="health" />
+
+      {/* Glass dashboard panel */}
+      <rect x="64" y="58" width="512" height="284" rx="22" fill="rgba(22,10,14,0.82)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.4" />
+      <line x1="64" y1="96" x2="576" y2="96" stroke="rgba(255,255,255,0.08)" />
+      <circle cx="92" cy="77" r="4" fill="#ff5722" />
+      <circle cx="108" cy="77" r="4" fill="rgba(255,255,255,0.22)" />
+      <circle cx="124" cy="77" r="4" fill="rgba(255,255,255,0.14)" />
+      <text x="150" y="81" fill="rgba(255,255,255,0.62)" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" letterSpacing="1.6">
+        TECH.CARE · PATIENT VITALS
+      </text>
+      <rect x="466" y="66" width="88" height="22" rx="11" fill="rgba(139,92,246,0.18)" stroke="rgba(167,139,250,0.45)" />
+      <text x="510" y="81" textAnchor="middle" fill="#c4b5fd" fontSize="9.5" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700">
+        LIVE API
+      </text>
+
+      {/* Chart gridlines */}
+      {[136, 174, 212, 250].map((y) => (
+        <line key={y} x1="96" y1={y} x2="544" y2={y} stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="4 4" />
+      ))}
+
+      {/* Systolic blood pressure curve */}
+      <path
+        d="M96 178 C156 196, 198 134, 260 144 C322 154, 356 124, 418 148 C472 168, 502 128, 544 136"
+        fill="none"
+        stroke="#ff6a2b"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      {/* Diastolic blood pressure curve */}
+      <path
+        d="M96 226 C156 238, 198 196, 260 212 C322 228, 356 194, 418 214 C472 230, 502 198, 544 206"
+        fill="none"
+        stroke="#a78bfa"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      {/* Data nodes */}
+      {[
+        [96, 178, '#ff6a2b'], [260, 144, '#ff6a2b'], [418, 148, '#ff6a2b'], [544, 136, '#ff6a2b'],
+        [96, 226, '#a78bfa'], [260, 212, '#a78bfa'], [418, 214, '#a78bfa'], [544, 206, '#a78bfa'],
+      ].map(([cx, cy, fill]) => (
+        <g key={`${cx}-${cy}`}>
+          <circle cx={cx} cy={cy} r="6.5" fill="rgba(22,10,14,0.95)" stroke={fill} strokeWidth="2.5" />
+        </g>
+      ))}
+
+      {/* Vital summary cards */}
+      {[
+        { x: 96, label: 'HEART RATE', value: '78 bpm', color: '#ff6a2b' },
+        { x: 248, label: 'RESPIRATORY', value: '20 bpm', color: '#e11d48' },
+        { x: 400, label: 'TEMPERATURE', value: '98.6 °F', color: '#a78bfa' },
+      ].map((c) => (
+        <g key={c.label}>
+          <rect x={c.x} y="274" width="144" height="50" rx="12" fill="rgba(28,14,18,0.92)" stroke={c.color} strokeOpacity="0.45" strokeWidth="1.2" />
+          <text x={c.x + 14} y="294" fill="rgba(255,255,255,0.5)" fontSize="8.5" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" letterSpacing="0.8">
+            {c.label}
+          </text>
+          <text x={c.x + 14} y="313" fill="rgba(255,255,255,0.92)" fontSize="14" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700">
+            {c.value}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
