@@ -88,10 +88,15 @@ export function AboutShowcase() {
             </h2>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 lg:pl-14 lg:pt-4">
-            <p className="font-display text-base font-semibold leading-snug text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-lg">
-              {profile.aboutRight}
-            </p>
+          <div className="flex flex-col justify-between gap-5 lg:pl-14 lg:pt-4">
+            <div>
+              <p className="font-display text-base font-semibold leading-snug text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-lg">
+                {profile.aboutRight}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-white/80 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-[13px]">
+                {profile.aboutBody}
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <p className="whitespace-pre-line text-xs font-medium text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
