@@ -115,45 +115,8 @@ export function AboutShowcase() {
           </div>
         </motion.div>
 
-        {/* Prominent Education Highlight Banner */}
-        {education.map((edu) => (
-          <motion.div
-            key={edu.school}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.55 }}
-            className="folio-glass mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl px-6 py-5 shadow-glass sm:flex-row sm:items-center md:px-8"
-          >
-            <div className="flex items-start gap-3.5 sm:items-center">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ember/40 bg-ember/15 text-[#ff6a2b]">
-                <GraduationCap size={20} strokeWidth={2} />
-              </span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff6a2b]">
-                  Education
-                </p>
-                <h3 className="mt-0.5 font-display text-sm font-bold text-white sm:text-base">
-                  {edu.school}
-                </h3>
-                <p className="mt-0.5 text-xs text-white/80 sm:text-[13px]">
-                  {edu.degree}
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
-              <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/85">
-                {edu.period}
-              </span>
-              <span className="rounded-full border border-ember/40 bg-ember/15 px-3 py-1 text-xs font-bold text-[#ff8a4c]">
-                {edu.note}
-              </span>
-            </div>
-          </motion.div>
-        ))}
-
         {/* 3 Equal-Height Professional Identity Cards */}
-        <div className="mt-7 grid items-stretch gap-5 md:grid-cols-3">
+        <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
           {showcaseCards.map((card, idx) => {
             const Icon = identityIcons[card.icon] || Cloud
             const Art = identityArt[card.art] || CloudArt
@@ -203,13 +166,11 @@ export function AboutShowcase() {
   )
 }
 
-/**
- * Section 4: Experience, Skills & Education 3-Column Glass Cards
- */
-export function WorkflowSection() {
+/** Section 4: Experience, Technical Skills & Education 3-Column Glass Cards */
+export function ExperienceSection() {
   return (
     <div id="experience">
-      <section className="relative flex flex-col justify-center px-7 py-20 md:px-14 md:py-24">
+      <section className="relative flex min-h-screen flex-col justify-center px-7 py-16 md:px-14 md:py-16">
         <div className="mx-auto w-full max-w-[1320px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
