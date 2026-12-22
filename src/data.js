@@ -25,7 +25,7 @@ export const profile = {
     "I'm Cheerla Abhigna Reddy, a Full-Stack Developer focused on Java, Spring Boot, React.js, Python, and AWS.",
   aboutCtaText: "Let's Build Something\nMeaningful Together",
   aboutBody:
-    'I am a B.Tech Information Technology undergraduate at VNR Vignana Jyothi Institute of Engineering and Technology (2023–2027, CGPA 8.56). Previously an AWS Support Engineer Intern at Amazon in Bengaluru, I worked hands-on with serverless AI workflows, Amazon Bedrock, and cloud infrastructure.',
+    'I am a B.Tech Information Technology undergraduate at Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology (2023–2027, CGPA 8.56). Previously an AWS Support Engineer Intern at Amazon in Bengaluru, I worked hands-on with serverless AI workflows, Amazon Bedrock, and cloud infrastructure.',
 }
 
 export const pillars = [
@@ -243,7 +243,7 @@ export const projects = [
 
 export const education = [
   {
-    school: 'VNR Vignana Jyothi Institute of Engineering and Technology',
+    school: 'Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology',
     degree: 'B.Tech in Information Technology',
     period: '2023–2027',
     note: 'CGPA: 8.56',
