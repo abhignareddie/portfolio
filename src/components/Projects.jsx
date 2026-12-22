@@ -3,12 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Github, ExternalLink, X, CheckCircle2, Lock } from 'lucide-react'
 import { projects } from '../data'
 import { FolioBtn, TagPill } from './ui'
-import { TaskSchedulerArt, VoiceDetectionArt, HealthcareDashboardArt } from './ProjectArt'
+import { TaskSchedulerArt, VoiceDetectionArt, HealthcareDashboardArt, CrmHcpArt } from './ProjectArt'
 
 const vectorArt = {
   'task-scheduler': TaskSchedulerArt,
   'voice-detection': VoiceDetectionArt,
   'healthcare-dashboard': HealthcareDashboardArt,
+  'crm-hcp': CrmHcpArt,
 }
 
 const filters = [
@@ -35,6 +36,7 @@ const topBadgeText = {
   'task-scheduler-openenv': 'OpenEnv · RL',
   'ai-voice-detection': 'Audio ML',
   'healthcare-dashboard': 'React · Charts',
+  'ai-crm-hcp-module': 'LangGraph · CRM',
 }
 
 function ProjectVisual({ p, className = '' }) {

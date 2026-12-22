@@ -239,6 +239,24 @@ export const projects = [
     github: 'https://github.com/abhignareddie/healthcare-dashboard',
     demo: 'https://abhignareddie.github.io/healthcare-dashboard/',
   },
+  {
+    id: 'ai-crm-hcp-module',
+    category: 'RAG & AGENT WORKFLOWS',
+    year: '2026',
+    title: 'AI CRM HCP Module',
+    art: 'crm-hcp',
+    stack: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'React', 'SQLite'],
+    short:
+      'AI-powered CRM module for healthcare professionals featuring interaction logging, meeting note summarization, and follow-up email drafting.',
+    long: 'A full-stack AI CRM module built specifically for Healthcare Professionals (HCPs). Pairs a React frontend with a FastAPI backend, SQLite persistence, and a LangGraph agent workflow that logs interactions, summarizes meeting notes, and generates tailored follow-up emails.',
+    highlights: [
+      'LangGraph & LangChain agent workflow for note summarization and email drafting',
+      'FastAPI REST backend with SQLite persistence and automated pytest tests',
+      'Modular React frontend tailored for managing HCP interactions',
+    ],
+    github: 'https://github.com/abhignareddie/ai-crm-hcp-module',
+    demo: '',
+  },
 ]
 
 export const education = [

@@ -251,3 +251,58 @@ export function HealthcareDashboardArt() {
     </svg>
   )
 }
+
+export function CrmHcpArt() {
+  const nodes = [
+    { x: 108, y: 158, w: 126, label: 'HCP RECORD', c: '#a78bfa' },
+    { x: 257, y: 158, w: 126, label: 'LANGGRAPH AI', c: '#ff6a2b' },
+    { x: 406, y: 158, w: 126, label: 'EMAIL DRAFT', c: '#e11d48' },
+  ]
+
+  return (
+    <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+      <ProjectBackdrop id="crm" />
+
+      {/* Main glass CRM frame */}
+      <rect x="64" y="58" width="512" height="284" rx="22" fill="rgba(22,10,14,0.82)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.4" />
+      <line x1="64" y1="96" x2="576" y2="96" stroke="rgba(255,255,255,0.08)" />
+      <circle cx="92" cy="77" r="4" fill="#ff5722" />
+      <circle cx="108" cy="77" r="4" fill="rgba(255,255,255,0.22)" />
+      <circle cx="124" cy="77" r="4" fill="rgba(255,255,255,0.14)" />
+      <text x="150" y="81" fill="rgba(255,255,255,0.62)" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" letterSpacing="1.6">
+        AI CRM · HCP WORKSPACE
+      </text>
+      <rect x="456" y="66" width="98" height="22" rx="11" fill="rgba(255,87,34,0.18)" stroke="rgba(255,106,43,0.45)" />
+      <text x="505" y="81" textAnchor="middle" fill="#ff8a4c" fontSize="9.5" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700">
+        FASTAPI
+      </text>
+
+      {/* Connector lines */}
+      <line x1="234" y1="184" x2="257" y2="184" stroke="rgba(255,106,43,0.7)" strokeWidth="2" />
+      <line x1="383" y1="184" x2="406" y2="184" stroke="rgba(225,29,72,0.7)" strokeWidth="2" />
+
+      {/* Agent pipeline nodes */}
+      {nodes.map((n) => (
+        <g key={n.label}>
+          <rect x={n.x} y={n.y} width={n.w} height="52" rx="14" fill="rgba(28,14,18,0.92)" stroke={n.c} strokeOpacity="0.65" strokeWidth="1.4" />
+          <circle cx={n.x + 18} cy={n.y + 26} r="4" fill={n.c} />
+          <text x={n.x + 30} y={n.y + 30} fill="rgba(255,255,255,0.9)" fontSize="9.5" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" letterSpacing="0.5">
+            {n.label}
+          </text>
+        </g>
+      ))}
+
+      {/* Summary & insights bar */}
+      <rect x="108" y="242" width="424" height="68" rx="14" fill="rgba(28,14,18,0.88)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" />
+      <text x="128" y="266" fill="#ff8a4c" fontSize="9" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700" letterSpacing="1.1">
+        MEETING NOTES SUMMARY · SQLITE
+      </text>
+      <rect x="128" y="279" width="260" height="7" rx="3.5" fill="rgba(255,255,255,0.22)" />
+      <rect x="128" y="294" width="180" height="7" rx="3.5" fill="rgba(255,255,255,0.12)" />
+      <rect x="434" y="268" width="78" height="24" rx="12" fill="rgba(139,92,246,0.2)" stroke="rgba(167,139,250,0.45)" />
+      <text x="473" y="284" textAnchor="middle" fill="#c4b5fd" fontSize="9" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="700">
+        LOGGED
+      </text>
+    </svg>
+  )
+}
