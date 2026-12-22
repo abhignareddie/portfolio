@@ -179,7 +179,7 @@ export const projects = [
       'React + TypeScript frontend backed by FastAPI and Redis',
     ],
     github: 'https://github.com/abhignareddie/AI-Sales-Copilot',
-    demo: 'https://ai-sales-copilot-lime.vercel.app/login',
+    demo: 'https://ai-sales-copilot-lime.vercel.app',
   },
   {
     id: 'task-scheduler-openenv',
