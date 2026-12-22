@@ -49,11 +49,16 @@ function ProjectVisual({ p, className = '' }) {
   return <img src={p.image} alt={p.title} className={`h-full w-full object-cover ${className}`} />
 }
 
+function getDemoEntries(p) {
+  if (p.demoLinks?.length) return p.demoLinks
+  return p.demo ? [{ label: 'Live demo', url: p.demo }] : []
+}
+
 function Links({ p }) {
   const entries = [
-    ['GitHub', p.github, Github],
-    ['Live demo', p.demo, ExternalLink],
-  ].filter(([, url]) => Boolean(url))
+    ...(p.github ? [['GitHub', p.github, Github]] : []),
+    ...getDemoEntries(p).map(({ label, url }) => [label, url, ExternalLink]),
+  ]
 
   if (p.confidential && entries.length === 0) {
     return (
@@ -76,11 +81,11 @@ function Links({ p }) {
     <div className="flex flex-wrap gap-3">
       {entries.map(([label, url, Icon]) => (
         <FolioBtn
-          key={label}
+          key={`${label}-${url}`}
           href={url}
           target="_blank"
           rel="noreferrer"
-          variant={label === 'Live demo' ? 'orange' : 'ghost'}
+          variant={label === 'GitHub' ? 'ghost' : 'orange'}
         >
           <Icon size={14} className="mr-1 inline" />
           {label}
@@ -216,7 +221,7 @@ export default function Projects() {
                     <p className="mt-2.5 text-sm leading-relaxed text-white/65">
                       {p.short}
                     </p>
-                    {(p.github || p.demo) && (
+                    {(p.github || getDemoEntries(p).length > 0) && (
                       <div className="mt-5 flex flex-wrap gap-2.5">
                         {p.github && (
                           <a
@@ -230,18 +235,19 @@ export default function Projects() {
                             GitHub
                           </a>
                         )}
-                        {p.demo && (
+                        {getDemoEntries(p).map(({ label, url }) => (
                           <a
-                            href={p.demo}
+                            key={`${label}-${url}`}
+                            href={url}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff4d1a] to-[#ff6b2b] px-3.5 py-1.5 text-xs font-semibold text-white shadow-ember transition hover:brightness-110"
                           >
                             <ExternalLink size={13} />
-                            Live demo
+                            {label}
                           </a>
-                        )}
+                        ))}
                       </div>
                     )}
                   </div>

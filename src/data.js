@@ -215,7 +215,11 @@ export const projects = [
       'Interactive Tkinter GUI supporting WAV files, live recording, and playback',
     ],
     github: 'https://github.com/abhignareddie/ai-voice-detection',
-    demo: '',
+    demo: 'https://ai-voice-detection-123.streamlit.app/',
+    demoLinks: [
+      { label: 'Streamlit App', url: 'https://ai-voice-detection-123.streamlit.app/' },
+      { label: 'HF Space', url: 'https://huggingface.co/spaces/Abhiirdy/ai-voice-detection' },
+    ],
   },
   {
     id: 'healthcare-dashboard',
