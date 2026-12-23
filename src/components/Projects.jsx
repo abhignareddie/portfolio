@@ -3,12 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Github, ExternalLink, X, CheckCircle2, Lock } from 'lucide-react'
 import { projects } from '../data'
 import { FolioBtn, TagPill } from './ui'
-import { TaskSchedulerArt, VoiceDetectionArt, HealthcareDashboardArt, CrmHcpArt } from './ProjectArt'
+import { TaskSchedulerArt, VoiceDetectionArt, CrmHcpArt } from './ProjectArt'
 
 const vectorArt = {
   'task-scheduler': TaskSchedulerArt,
   'voice-detection': VoiceDetectionArt,
-  'healthcare-dashboard': HealthcareDashboardArt,
   'crm-hcp': CrmHcpArt,
 }
 
@@ -17,7 +16,6 @@ const filters = [
   { id: 'Cloud & AI', label: 'Cloud & AI' },
   { id: 'AI & ML', label: 'AI & ML' },
   { id: 'Systems', label: 'Systems & RL' },
-  { id: 'Web Apps', label: 'Web Apps' },
 ]
 
 const categoryToFilter = {
@@ -26,7 +24,6 @@ const categoryToFilter = {
   'RAG & AGENT WORKFLOWS': 'Cloud & AI',
   'RL & AGENTIC SYSTEMS': 'Systems',
   'AUDIO & DEEP LEARNING': 'AI & ML',
-  'FULL-STACK & DATA VIZ': 'Web Apps',
 }
 
 const topBadgeText = {
@@ -35,7 +32,6 @@ const topBadgeText = {
   'ai-sales-copilot': 'RAG & Agents',
   'task-scheduler-openenv': 'OpenEnv · RL',
   'ai-voice-detection': 'Audio ML',
-  'healthcare-dashboard': 'React · Charts',
   'ai-crm-hcp-module': 'LangGraph · CRM',
 }
 
